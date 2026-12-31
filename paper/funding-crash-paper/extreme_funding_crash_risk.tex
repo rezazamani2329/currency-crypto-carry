@@ -1,0 +1,463 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{CJKutf8}
+\usepackage[section]{placeins} % keep floats inside their own section
+
+% AER style: "Table 1---Title" in small capitals; "Figure 1. Title"
+\DeclareCaptionLabelSeparator{emdash}{---}
+\captionsetup{font=small,justification=centering}
+\captionsetup[table]{labelfont=sc,textfont=sc,labelsep=emdash}
+\captionsetup[figure]{labelsep=period}
+\setstretch{1.25}
+\setlength{\parskip}{0.35em}
+% AER-style numbering and headings: sections I, II, ... (centered small capitals); subsections A, B, ... (italic);
+% sub-subsections unnumbered (run-in italic); references read "Section IVA"
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+\makeatletter
+\renewcommand{\p@subsection}{\thesection}
+\renewcommand{\p@subsubsection}{\thesection\thesubsection}
+\makeatother
+\usepackage{titlesec}
+\titleformat{\section}{\centering\normalfont\large\scshape}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}[runin]{\normalfont\itshape}{}{0pt}{}[.---]
+\setcounter{secnumdepth}{2}
+\titleformat{\paragraph}[runin]{\normalfont\itshape}{}{0pt}{}
+
+\newcommand{\tabnote}[1]{\par\vspace{0.3em}\begin{minipage}{\linewidth}\footnotesize\setstretch{1.0}\textit{Notes:} #1\end{minipage}}
+\newcommand{\fig}[4]{\begin{figure}[!htbp]\centering\includegraphics[width=#1\linewidth]{figures/#2}\caption{#3}\label{fig:#2}\tabnote{#4}\end{figure}}
+\makeatletter\newcommand{\tin}[1]{\@@input tables/tex/#1.tex }\makeatother
+\begin{document}
+\begin{titlepage}
+\begin{center}
+{\LARGE\bfseries Extreme Funding Rates and Crash Risk\\[0.25em] in Cryptocurrency Markets\par}
+\vspace{1.5em}
+{\large \textsc{Reza Zamani and Paraj Goyal}\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote[1]{\normalfont\small\upshape Zamani: Haas School of Business, University of California, Berkeley (email: \href{mailto:rezazamani@berkeley.edu}{rezazamani@berkeley.edu}); Goyal: Haas School of Business, University of California, Berkeley (email: \href{mailto:paraj_goyal@berkeley.edu}{paraj\_goyal@berkeley.edu}). Zamani is the corresponding author. The authors declare that they have no relevant or material financial interests that relate to the research described in this paper.}\par}
+\end{center}
+\vspace{2em}
+\begin{quote}
+\noindent
+Do cryptocurrencies crash when their funding rates are extreme? We study this question with a broad sample of coins that trade as perpetual futures on Binance from 2020 to 2026, including coins that were later delisted. Coins with very high or very low funding crash more often than other coins, and differences in volatility, past returns, and trading volume do not fully explain this. The pattern became more visible in recent years, mainly because many new and riskier coins entered the market, and it is easy to miss in samples of a few large coins. A carry trade based on funding collects steady income, but price moves offset it. High funding tells investors which coins are fragile, not when they will crash. (JEL G12, G13, G15, G23)
+\end{quote}
+\end{titlepage}
+
+\setcounter{page}{1}
+
+A perpetual futures contract has no expiry. To keep its price close to the spot price, the exchange makes long and short traders pay each other a \emph{funding rate} several times a day \citep{He2022}. When leveraged traders crowd into long positions, longs pay shorts. When they crowd into short positions, shorts pay longs. The funding rate is therefore a public, real-time measure of which side of the market is more crowded. In currency markets, crowded positions have long been linked to crashes: losses force leveraged traders to sell together, which deepens the fall \citep{BrunnermeierNagelPedersen2008, BrunnermeierPedersen2009}. Funding rates let us look at the same idea in a market where the price of leverage is visible for each coin and each day.
+
+Recent history shows why this matters. Terra (LUNA) lost almost all of its value in one week in May 2022, and Siren (SIREN) lost 96\% in one week in June 2026. Terra was in the lowest tenth of coins by funding just before its collapse, and Siren was in the highest. Yet academic studies of funding and crashes cover Bitcoin, Ether, and a few other large coins, while most crashes of this kind occur among the hundreds of smaller coins that now trade as perpetual futures. This paper asks a simple question: \emph{do cryptocurrencies crash when their funding rates are extreme?}
+
+We study the question with 668 coins that traded as perpetual futures on Binance between August 2020 and August 2026. The sample keeps 155 coins that were later delisted, so the worst outcomes are not lost. Every Sunday we rank coins by their average funding over the past seven days. The high-funding group is the top tenth and the low-funding group is the bottom tenth. A crash is a return over the next seven days that is at least 25 percentage points below that of the median coin, a definition that removes market-wide moves and isolates the collapse of single coins. There are 633 crashes in 61,638 coin-weeks.
+
+We find four main results. First, crash risk is U-shaped in funding. High-funding coins crash in 3.14\% of weeks and low-funding coins in 2.24\%, against 0.61\% for the middle 80\% of coins. The two extreme groups hold one fifth of the observations but 53\% of the crashes. After we control for volatility, past returns, and trading volume, high funding still adds 1.48 percentage points to the weekly crash probability ($t=6.8$) and low funding adds 0.50 points ($t=2.3$).
+
+Second, high funding tells us which coins are fragile more than when they will crash. When we add coin fixed effects, which compare each coin only with its own history, the high-funding coefficient falls to 0.28 points and is not significant ($t=1.1$). The low-funding coefficient stays at 0.51 points ($t=2.2$). High-funding coins also have more large upward jumps, so high funding signals wide tails on both sides and not a one-way bet on a fall.
+
+Third, the gap widened after 2024, mainly because the set of coins changed. The high-funding crash rate rose from 0.60\% in 2020--2023 to 4.63\% in 2024--2026, and coins listed from 2024 on account for 91\% of the high-funding crashes in the second period. In relative terms the change is less clear: the odds ratio on high funding is 1.73 before 2024 and 2.43 after, and the difference is not significant ($t=1.0$). The early evidence is weak on its own, with only 14 high-funding crashes. The choice of coins matters in the same way across studies. In the 12 large coins of our earlier paper \citep{ZamaniGoyal2026}, high funding has no relation to crashes ($t=-0.6$), while the relation is clear among the 50 most traded coins ($t=2.7$) and strong among the top 100 ($t=5.7$).
+
+Fourth, investors are not reliably paid for this risk. A carry trade that shorts high-funding coins and buys low-funding coins collects funding income that is large and highly significant, but price moves offset it. In the portfolio of the most extreme tenths, funding brought in 56\% a year in 2024--2026 while price changes cost 77\% a year. No version of the trade has a net return that is significant at the 5\% level over the full sample.
+
+Our answer to the main question is therefore a qualified yes. Coins with extreme funding crash several times as often as other coins. But high funding tells an investor \emph{where} the danger is, in new and volatile coins with heavy leveraged demand, and not \emph{when} it will hit.
+
+\paragraph{Related literature.}
+Our paper connects three strands of work. The first studies funding rates and crypto carry. \citet{He2022} derive no-arbitrage prices for perpetual futures and show that gaps between perpetual and spot prices are large, shrink over time, and move together across coins. \citet{Christin2023} document the returns to holding a coin and selling its perpetual, and its losses in the Terra and FTX collapses. \citet{Schmeling2023} is the study closest to ours: they show that the gap between futures and spot prices of Bitcoin and Ether reflects trend-chasing demand from small investors and scarce arbitrage capital, and that a high gap is followed by more negative skewness and more liquidations. \citet{Borri2025} find that the Bitcoin carry trade weakened in 2024 and lost money in 2025, and \citet{Gornall2025} study basis risk in perpetual futures. \citet{Fan2024} sort coins on borrowing and lending rates and report a high return to cross-sectional carry. These papers mostly ask whether carry pays. We ask which coins crash.
+
+The second strand predicts crypto crashes. \citet{Tran2026} predict falls in 10 major coins with funding, open interest, and volatility, and find that changes in Bitcoin open interest are the strongest predictor. \citet{Pindza2026} model liquidation risk with funding for Bitcoin, Ether, and Solana. Both studies use large coins and short samples. \citet{Li2025} study pump-and-dump schemes in cryptocurrencies and show that prices, volume, and volatility rise sharply and then reverse quickly, which is one possible reason for the pattern we find in new coins. \citet{LiuTsyvinski2021} and \citet{LiuTsyvinskiWu2022} show that momentum and size matter for crypto returns, so we control for past returns and volume.
+
+The third strand studies crashes and crowding in other markets. In currencies, \citet{BrunnermeierNagelPedersen2008} show that speculator positions predict the skewness of carry returns, \citet{BrunnermeierPedersen2009} model the spiral between market and funding liquidity, and \citet{Stein2009} discusses how crowding can destabilize prices. In equities, \citet{ChenHongStein2001} show that high past returns and rising turnover predict negative skewness, \citet{Greenwood2019} show that sharp price run-ups raise the probability of a crash even though they do not predict low average returns, and \citet{CallenFang2015} show that short interest predicts stock price crashes. Our high-funding coins resemble the run-ups of \citet{Greenwood2019}, and our low-funding coins, whose short sellers pay to hold their positions, resemble the heavily shorted stocks of \citet{CallenFang2015}. Table~\ref{tab:lit} summarizes these studies and how each relates to our results.
+
+\begin{table}[p]\centering\caption{Related Literature: Data, Methods, and Findings}\label{tab:lit}\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.5cm}}
+\toprule Study & Market and data & Method & Main finding & Relation to our paper\\\midrule
+\multicolumn{5}{l}{\emph{Panel A: Funding rates and crypto carry}}\\
+\citet{Schmeling2023} & Bitcoin and Ether futures, 2019--2022 & Basis decomposition; predictive regressions & High carry is followed by more negative skewness and more liquidations & Same sign in our Bitcoin and Ether tests, but weaker after 2022\\
+\citet{Christin2023} & Bitcoin and 17 coins, Binance, 2020--2023 & Time-series trade: long spot, short perpetual & Very high Sharpe ratio for Bitcoin; losses in Terra and FTX & We study differences across coins\\
+\citet{Fan2024} & Cross-section of coins, including 2018 and 2021 & Portfolios sorted on interest rates & Carry earns 43\% a year, Sharpe ratio 0.74 & Our most extreme carry portfolio has a Sharpe ratio of 0.64\\
+\citet{Borri2025} & Bitcoin perpetuals (carry part), 2020--2025 & Time-series carry returns & Sharpe ratio above 6, negative in 2025 & Our broad carry portfolios also lose after 2024\\\midrule
+\multicolumn{5}{l}{\emph{Panel B: Predicting crypto crashes}}\\
+\citet{Tran2026} & 10 major coins, Binance, 2023--2024 & Crash prediction with leverage measures & Bitcoin open interest is the strongest predictor & We find little for high funding in the top 10 coins\\
+\citet{Pindza2026} & Bitcoin, Ether, Solana, May--June 2026 & Model of funding and liquidation losses & Funding is persistent and raises liquidation risk when positions are crowded & We test crashes in many coins over six years\\
+\citet{Li2025} & Cryptocurrency pump-and-dump schemes & Event study & Prices rise sharply and reverse quickly & Similar price path before our crashes\\\midrule
+\multicolumn{5}{l}{\emph{Panel C: Crashes and crowding in other markets}}\\
+\citet{BrunnermeierNagelPedersen2008} & 8 currencies, 1986--2006 & Predictive regressions of skewness & Speculator positions predict negative skewness & Funding is our measure of crowding\\
+\citet{Greenwood2019} & US and international industries & Outcomes after price run-ups & Run-ups raise crash risk but do not lower average returns & Same pattern for high funding\\
+\citet{CallenFang2015} & US stocks & Crash risk regressions & Short interest predicts crashes & Same direction for low funding\\\midrule
+This paper & 668 coins, Binance, 2020--2026, 155 later delisted & Weekly panel; logit; fixed effects; carry portfolios & High and low funding both mark coins with higher crash risk & \\
+\bottomrule\end{tabular}
+\tabnote{This table summarizes the studies closest to ours. ``Relation to our paper'' states how our results compare. The entries for \citet{Fan2024} and \citet{Tran2026} are taken from the abstracts.}
+\end{table}
+
+\paragraph{Contributions.} Relative to this literature, the paper makes four contributions.
+
+\begin{enumerate}
+\item \emph{A test of extreme funding and crashes across hundreds of coins.} Earlier academic work tests the link between funding and crashes in small sets of large coins. To our knowledge, we are the first to test it across a wide cross-section that includes delisted coins. The wide sample matters because crashes are rare in large coins: the 12 coins of our earlier paper \citep{ZamaniGoyal2026} have 16 crashes, and the full sample has 633.
+
+\item \emph{A separation of ``which coins'' from ``when.''} Funding may identify fragile coins, or it may time the crash of a given coin. These two readings have different uses. By comparing results with and without coin fixed effects, we show that high funding mostly does the first, while low funding has some power to do the second.
+
+\item \emph{Evidence on how the set of listed coins shapes measured crash risk.} The link between high funding and crashes looks much stronger after 2024. We show that most of this change comes from the arrival of new and riskier coins and not from a clear change in the relative risk of high-funding coins.
+
+\item \emph{A direct comparison with previous studies.} We repeat our test on samples of 10 to 200 coins and run a test for Bitcoin and Ether similar to that of \citet{Schmeling2023}. The results explain why studies of a few large coins can miss the high-funding effect. We also show that funding carry does not reliably pay for crash risk.
+\end{enumerate}
+
+The rest of the paper is organized as follows. Section~\ref{sec:hyp} states the hypotheses. Section~\ref{sec:data} describes the data, and Section~\ref{sec:method} the methodology. Section~\ref{sec:results} presents the results: funding and crash risk (Section~\ref{sec:crash}), the change after 2024 (Section~\ref{sec:newold}), the comparison with previous studies (Section~\ref{sec:compare}), the carry trade (Section~\ref{sec:carry}), and robustness checks (Section~\ref{sec:robust}). Section~\ref{sec:disc} discusses the results and their limitations, and Section~\ref{sec:concl} concludes.
+
+%==========================================================
+\section{Hypotheses}\label{sec:hyp}
+%==========================================================
+
+We split the main question into five hypotheses. The first two concern the level of crash risk, the third asks what kind of information funding carries, the fourth compares periods, and the fifth asks whether investors are paid for the risk.
+
+\begin{description}\setlength{\itemsep}{0.2em}
+\item[H1.] Coins with very high funding crash more often than other coins, because crowded long positions can unwind together. The null is that crash rates are the same.
+\item[H2.] Coins with very low funding crash more often than other coins, because short sellers pay to bet against them. The null is that crash rates are the same.
+\item[H3.] Extreme funding predicts when a given coin will crash, and not only which coins crash. The null is that funding has no effect once each coin is compared with its own history.
+\item[H4.] The relative crash risk of high-funding coins rose after 2024. The null is that the odds ratio is the same in both periods.
+\item[H5.] Shorting high-funding coins and buying low-funding coins earns a positive return after costs. The null is a zero expected return.
+\end{description}
+
+These hypotheses organize the paper, but they were not all written down before we saw any results. Section~\ref{sec:planned} states which tests were planned and which were added later.
+
+%==========================================================
+\section{Data}\label{sec:data}
+%==========================================================
+
+All data are public and come from the Binance archive of USDT-margined perpetual futures \citep{Binance2026}. Table~\ref{tab:data} summarizes the series. The rest of the section explains how funding works, how we build the sample, and how funding behaves in it.
+
+\begin{table}[!htbp]\centering\caption{Data Sources}\label{tab:data}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{5.0cm}}\toprule
+Data&Series and coverage&Used for\\\midrule
+Funding rates&All payments, summed by day, January 2020 to August 2026&Funding groups; carry income\\
+Prices&Daily candles, January 2020 to August 2026&Returns, crashes, jumps, volatility\\
+Dollar volume&Daily, January 2020 to August 2026&Sample filter; control variable\\
+Listing and last dates&First and last trading day of each contract&New, old, and delisted coins\\\bottomrule\end{tabular}
+\tabnote{This table lists the data used in the paper. The main weekly sample starts in August 2020, when 30 coins first meet the filters.}
+\end{table}
+
+\paragraph{Funding rates.}
+Binance is one of the largest exchanges for crypto derivatives. On its dollar-margined perpetual contracts, funding is paid between traders and has two parts. The first is the premium of the perpetual price over a spot index. The second is a fixed interest component of 0.03\% a day, or 10.95\% a year. When the premium is small, funding equals this fixed component exactly. We call 10.95\% the default rate. A rate above it means that long traders are paying a real premium. A rate well below zero means that short traders are paying.
+
+Funding was settled every eight hours for most contracts in the early years. In October 2023 Binance moved selected contracts to four-hour settlement, and many newer contracts settle more often than every eight hours. We add all payments within a day, so the measures are comparable across contracts. Section~\ref{sec:newold} repeats the tests for contracts that still settle every eight hours.
+
+\paragraph{Sample.}
+We use the Binance public data archive \citep{Binance2026}, which includes contracts that no longer trade. We start from all perpetual contracts quoted in USDT. We remove 186 contracts that are not on cryptocurrencies, such as contracts on stocks, funds, and commodities. We identified them by name and by their low trading volume on weekends. A coin enters the weekly sample when it has at least 37 days of history and an average daily volume of at least \$5 million over the past 30 days. We require at least 30 coins in a week. The final sample has 668 coins, 316 weeks, and 61,638 coin-weeks, from August 9, 2020 to August 23, 2026. Of the 668 coins, 410 were listed in 2024 or later and 155 were later delisted. Table~\ref{tab:coins} in the Appendix names every coin. When a contract is delisted during the holding week, we use its last traded price.
+
+Table~\ref{tab:sample} shows how fast the market grew. The average number of coins per week rose from 47 in 2020 to 327 in 2025. The crash rate was 0.19\% in 2023 and 3.01\% in 2026. In 2026, 64\% of coin-weeks came from coins listed since 2024. Figure~\ref{fig:fig03_new_coins} shows that these new coins came to dominate the high-funding group: 87\% of it in 2025 and 97\% in 2026.
+
+\begin{table}[!htbp]\centering\caption{The Sample by Year}\label{tab:sample}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrrrr}\toprule
+&&Per&Coin-&&Crash&Jump&Vol.&Volume&\multicolumn{3}{c}{Funding (\% a year)}&New\\\cmidrule(lr){10-12}
+Year&Coins&week&weeks&Crashes&(\%)&(\%)&(\%)&(\$m)&10th&50th&90th&(\%)\\\midrule
+\tin{sample}\bottomrule\end{tabular}
+\tabnote{A crash (jump) is a seven-day return at least 25 percentage points below (above) that of the median coin in the same week. Vol.\ is the median daily volatility over the past 30 days. Volume is the median of average daily dollar volume. Funding is the seven-day average, in percent a year, at the 10th, 50th, and 90th percentiles. New is the share of coin-weeks from coins listed in 2024 or later. The sample starts in August 2020 and ends in August 2026.}
+\end{table}
+
+\fig{0.98}{fig03_new_coins}{Growth of the Market and the Share of New Coins}{Panel A counts the coins in the sample each week. Panel B shows the share of each funding group that comes from coins listed in 2024 or later.}
+
+\paragraph{Funding in the sample.}
+Figure~\ref{fig:fig01_funding_distribution} shows the distribution of funding. It has a large spike at the default rate and a long left tail. Figure~\ref{fig:fig02_funding_over_time} follows the high- and low-funding groups over time. High funding was close to the default rate for much of 2022 and 2023. In 2023, 47\% of the high-funding group was within half a point of 10.95\%. ``High'' funding in those years often meant normal funding. By 2026 this share was 1\%. Low funding became much more extreme after 2024. We return to this point when we compare periods.
+
+\fig{0.82}{fig01_funding_distribution}{Distribution of Funding Rates}{Each observation is a coin-week. Funding is the average over the past seven days in percent a year. Values beyond 100\% in either direction are placed in the last bars. Bars are stacked.}
+\fig{0.9}{fig02_funding_over_time}{High and Low Funding over Time}{Median funding in each group, as a four-week moving average. The vertical scale is linear between $-$20 and 20\% and logarithmic beyond.}
+
+\section{Methodology}\label{sec:method}
+
+This section describes how we test the hypotheses of Section~\ref{sec:hyp}. Section~\ref{sec:groups} defines the funding groups, crashes, and jumps. Section~\ref{sec:reg} sets out the regressions, and Section~\ref{sec:port} the carry portfolios. Section~\ref{sec:planned} explains the steps we take to limit data mining.
+
+\subsection{Funding Groups, Crashes, and Jumps}\label{sec:groups}
+
+On each Sunday $t$ we compute the average funding rate of coin $i$ over the past seven days and rank all coins. The dummy $High_{it}$ equals one for the top tenth and $Low_{it}$ for the bottom tenth. Ties, which are common at the default rate, are broken by contract name. Let $r_{i,t+7}$ be the return over the next seven days and $m_{t+7}$ the return of the median coin. The crash and jump indicators are
+\begin{equation}
+Crash_{it}=\mathbf{1}\{r_{i,t+7}-m_{t+7}\le -25\},\qquad Jump_{it}=\mathbf{1}\{r_{i,t+7}-m_{t+7}\ge 25\},
+\end{equation}
+with returns in percent. All information used to form the groups is known on day $t$.
+
+\subsection{Crash Regressions}\label{sec:reg}
+
+Our main regression is a linear probability model,
+\begin{equation}\label{eq:main}
+Crash_{it}=\beta_H High_{it}+\beta_L Low_{it}+\gamma'X_{it}+\alpha_t+\varepsilon_{it},
+\end{equation}
+where $\alpha_t$ is a week fixed effect. The controls $X_{it}$ are the log of daily volatility over 30 days, the return over the past week, the return over the past 30 days, and the log of average volume. The coefficients are multiplied by 100 and read as percentage points. We also estimate three variants. The first replaces the controls with week-by-volatility-decile effects, so that coins are compared only with coins of similar volatility in the same week. The second adds coin fixed effects. The third is a logit model with quarter effects, which we use for comparisons across periods because it measures relative rather than absolute risk.
+
+Standard errors are clustered by week and by coin \citep{Cameron2011}. We report $t$-statistics in parentheses.
+
+\subsection{Carry Portfolios}\label{sec:port}
+
+Each Sunday the carry portfolio assigns weight $-0.5/k$ to the $k$ coins with the highest seven-day funding and $+0.5/k$ to the $k$ coins with the lowest. Positions are held for seven days without rebalancing. A short position receives funding when funding is positive. We split the net return into funding income, price changes, and costs of 5 basis points of the amount traded. We form three versions: thirds of the 12 large coins, thirds of all coins, and the top and bottom tenth of all coins. The $t$-statistics for portfolio returns use \citet{NeweyWest1987} standard errors with seven lags.
+
+\subsection{Keeping the Tests Honest}\label{sec:planned}
+
+We set the main definitions (tenths, 25 points, seven days, \$5 million) before we looked at results in the wide sample, but after we had seen results for 12 large coins. The 39 specifications in Section~\ref{sec:robust} were fixed before they were run. The split at the start of 2024 comes from our earlier paper \citep{ZamaniGoyal2026}. The tests on new and old coins, on settlement frequency, and on funding above the default rate came later, to explain the difference between periods. We also added the coin fixed effects, the volatility-matched comparison, and the samples of different size at a later stage. Readers should treat them as exploratory.
+
+\section{Results}\label{sec:results}
+
+This section reports the results in five parts. Section~\ref{sec:crash} tests whether extreme funding predicts crashes, Section~\ref{sec:newold} asks what changed after 2024, Section~\ref{sec:compare} compares our results with previous studies, Section~\ref{sec:carry} studies the carry trade, and Section~\ref{sec:robust} reports robustness checks.
+
+\subsection{Funding and Crash Risk}\label{sec:crash}
+
+\subsubsection{High- and Low-Funding Coins Differ in the Tails}
+
+Table~\ref{tab:groups} compares the three groups. Low-funding coins pay a median rate of $-$41\% a year and high-funding coins 17\%. Both extreme groups are more volatile than the middle and have risen in the past week. High-funding coins are the youngest: the median coin in that group has been listed for 254 days, against 585 days in the middle.
+
+The outcomes differ mostly in the tails. The median return of each group is within one point of the median coin. The worst 1\% of outcomes, however, is 42.3 points below the median coin for high funding and 34.8 points for low funding, against 20.4 points in the middle. The best outcomes are also larger. Figure~\ref{fig:fig05_tails} shows the full tails. Large falls are several times as common in both extreme groups at almost every size.
+
+\begin{table}[!htbp]\centering\caption{High- and Low-Funding Coins}\label{tab:groups}\small
+\begin{tabular}{lrrr}\toprule &Low funding&Middle 80\%&High funding\\\midrule
+\tin{groups}\bottomrule\end{tabular}
+\tabnote{Groups are formed each Sunday from average funding over the past seven days. Values are pooled averages unless stated otherwise. A crash (jump) is a seven-day return at least 25 points below (above) the median coin. Standard errors of the rates, clustered by week, are in brackets.}
+\end{table}
+
+\fig{0.98}{fig05_tails}{Tails of Next-Week Returns by Funding Group}{Each line shows the percent of coin-weeks in which the coin falls (Panel A) or rises (Panel B) by at least the amount on the horizontal axis, relative to the median coin. The vertical scale is logarithmic.}
+
+\subsubsection{Crash Risk Is U-Shaped in Funding (H1 and H2)}
+
+Figure~\ref{fig:fig04_deciles} splits coins into ten groups. The crash rate falls from 2.24\% in the lowest tenth to 0.23\% in the fifth tenth and rises to 3.14\% in the highest. The ninth tenth, at 1.51\%, is also high. The jump rate has a similar but flatter shape.
+
+\fig{0.98}{fig04_deciles}{Crash and Jump Rates by Funding Decile}{Bars show the percent of coin-weeks with a crash (Panel A) or a jump (Panel B). Lines show 95\% confidence intervals clustered by week. Blue marks the low-funding group and orange the high-funding group.}
+
+Table~\ref{tab:crash} reports the regressions. With week effects only, high funding adds 2.53 points to the crash probability ($t=8.2$) and low funding adds 1.63 points ($t=6.3$). Controls reduce these to 1.48 ($t=6.8$) and 0.50 ($t=2.3$). Volatility and past returns are strong predictors on their own, but they absorb only part of the effect of funding. When coins are compared only within the same week and volatility decile, the coefficients are 1.27 ($t=5.3$) and 0.74 ($t=3.5$). In the logit model, the odds of a crash are 2.42 times as high for high funding and 1.79 times as high for low funding.
+
+\begin{table}[!htbp]\centering\caption{Funding and the Probability of a Crash}\label{tab:crash}\small
+\begin{tabular}{lccccc}\toprule &(1)&(2)&(3)&(4)&(5)\\&Week&Controls&Volatility&Coin&Logit,\\&effects&added&matched&effects&odds ratio\\\midrule
+\tin{crash}\midrule
+Week effects&Yes&Yes&By volatility decile&Yes&Quarter\\Coin effects&No&No&No&Yes&No\\Observations&61,638&61,638&61,638&61,638&61,638\\\bottomrule\end{tabular}
+\tabnote{The dependent variable equals one if the coin falls at least 25 points below the median coin over the next seven days. Columns 1--4 are linear probability models with coefficients in percentage points. Column 5 reports odds ratios. The $t$-statistics in parentheses are clustered by week and coin; in column 5 they test whether the odds ratio equals one.}
+\end{table}
+
+\subsubsection{Which Coins or When? (H3)}
+
+Column 4 of Table~\ref{tab:crash} adds coin fixed effects. The question changes. Columns 1--3 ask whether coins with high funding crash more than other coins. Column 4 asks whether a coin crashes more in weeks when its own funding is high. For high funding the coefficient falls from 1.48 to 0.28 points and loses significance ($t=1.1$). For low funding it stays at 0.51 ($t=2.2$).
+
+This result shapes how we read the paper's main finding. High funding is mostly a sign of what kind of coin it is. Coins that often attract high funding are coins that often crash. For risk management this is still useful, because the sorting uses only information available at the time. It does not support the claim that a rise in funding itself triggers a crash. Low funding carries some timing information, which fits the idea that short sellers act on news about a particular coin.
+
+\fig{0.98}{fig06_specifications}{The Funding Effect under Four Specifications}{Points show the extra probability of a crash (Panel A) or a jump (Panel B) relative to the middle 80\%, with 95\% confidence intervals and $t$-statistics. The estimates are from Tables~\ref{tab:crash} and \ref{tab:jump}.}
+
+\subsubsection{Jumps and Average Returns}
+
+Crashes are only half of the picture. Table~\ref{tab:jump} shows that high-funding coins also jump more often: the coefficient is 1.70 points with controls ($t=4.0$). Low-funding coins do not jump more often once we control for volatility ($t=-0.1$). High funding thus marks two-sided tail risk, while the extra risk of low funding is mainly on the downside.
+
+Average returns tell the same story. Low-funding coins return 1.02 points less than other coins over the next week ($t=-3.2$). High-funding coins do not return less ($t=1.2$). An investor who shorts high-funding coins is exposed to large jumps and is not paid by falling prices on average.
+
+\begin{table}[!htbp]\centering\caption{Funding, Upward Jumps, and Average Returns}\label{tab:jump}\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccccccc}\toprule &\multicolumn{5}{c}{Jump probability}&\multicolumn{2}{c}{Return}\\\cmidrule(lr){2-6}\cmidrule(lr){7-8}&(1)&(2)&(3)&(4)&(5)&(6)&(7)\\&Week&Controls&Volatility&Coin&Logit,&Week&Controls\\&effects&added&matched&effects&odds ratio&effects&added\\\midrule
+\tin{jump}\bottomrule\end{tabular}
+\tabnote{Columns 1--5 repeat Table~\ref{tab:crash} for jumps, defined as a return at least 25 points above the median coin. Columns 6 and 7 use the seven-day return minus that of the median coin, in percentage points. The $t$-statistics in parentheses are clustered by week and coin. There are 61,638 observations.}
+\end{table}
+
+\subsubsection{The Speed of Crashes}
+
+Figure~\ref{fig:fig07_horizon} follows the coins for 28 days. The gaps open within the first days and keep growing. After 28 days, 10.3\% of high-funding coins and 8.2\% of low-funding coins have fallen at least 25 points below the median coin, against 3.1\% in the middle. The jump gap closes for low-funding coins and remains for high-funding coins.
+
+\fig{0.98}{fig07_horizon}{Crash and Jump Rates up to 28 Days}{Percent of coin-weeks in which the return since the ranking Sunday is at least 25 points below (Panel A) or above (Panel B) that of the median coin. Shaded bands are 95\% confidence intervals clustered by week.}
+
+Figure~\ref{fig:fig08_event_study} looks back from the crashes. It uses the 198 high-funding and 135 low-funding crashes. In both groups the median price rose by about 40\% in the four weeks before the crash and then fell by 36\% within a week. High funding builds slowly and stays near 40\% a year. Low funding collapses in the last week, from near zero to a median of $-$198\% a year. In that group, short sellers appear to pay heavily as the price peaks. The figure selects coins that did crash, so it describes crashes and does not predict them.
+
+\fig{0.98}{fig08_event_study}{Funding and Prices around Crashes}{Median values across the crashes in each group. Day 0 is the Sunday on which coins are ranked, and the crash takes place in the following seven days. Shaded bands in Panel B show the 25th to 75th percentiles.}
+
+Figure~\ref{fig:fig09_cases} shows the largest crash in each group and period among coins with daily volume of at least \$20 million. Funding on Terra was only mildly negative before its collapse and turned sharply negative during it. Siren had moderately high funding of 37\% a year. Extreme funding is not needed for a crash, and most coins with extreme funding do not crash: 97\% of high-funding coin-weeks end without one. Table~\ref{tab:cases} in the Appendix lists 12 cases.
+
+\fig{1}{fig09_cases}{Four Large Crashes}{The largest crash relative to the median coin in each funding group before and after the start of 2024, among coins with average daily volume of at least \$20 million. The first two were in the low-funding group (blue) and the last two in the high-funding group (orange). Terra stopped trading during the window.}
+
+\subsection{What Changed after 2024? (H4)}\label{sec:newold}
+
+The high-funding gap is much larger after 2024. Table~\ref{tab:sub} shows that the crash rate of high-funding coins rose from 0.60 to 4.63\%, and the coefficient rose from 0.26 ($t=1.8$) to 1.96 ($t=5.8$). Table~\ref{tab:inter} shows that the change of 1.70 points is significant ($t=4.6$). It would be easy to conclude that funding became a stronger signal. Three facts point to a different reading.
+
+\begin{table}[!htbp]\centering\caption{Funding and Crashes in Subsamples}\label{tab:sub}\scriptsize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrccccccc}\toprule &&&\multicolumn{3}{c}{Crash rate (\%)}&\multicolumn{2}{c}{Extra probability}&\multicolumn{2}{c}{Odds ratio}\\\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+&Obs.&Crashes&Low&Mid.&High&Low&High&Low&High\\\midrule
+\tin{sub}\bottomrule\end{tabular}
+\tabnote{Extra probabilities, in percentage points, are from equation~(\ref{eq:main}) with controls and week effects. Odds ratios are from logit models with controls and quarter effects. The $t$-statistics in parentheses are clustered by week and coin. For the same 228 coins and for eight-hour contracts, coins are ranked again within the subsample. ``Above default rate'' keeps the high-funding dummy only for coins with funding above 10.95\% a year.}
+\end{table}
+
+First, all coins became riskier. The crash rate in the middle group rose from 0.29 to 0.80\%. In relative terms the change is smaller. The odds ratio on high funding rose from 1.73 to 2.43, and we cannot reject that it stayed the same ($t=1.0$).
+
+Second, the change came mostly from new coins. Figure~\ref{fig:fig11_new_old} shows that coins listed before 2024 have a high-funding crash rate of 1.36\% in 2024--2026, and coins listed later have 6.13\%. For the 228 coins present in both periods, the change in the coefficient is 0.41 points and is not significant ($t=1.4$). As a further check, we reweight the later high-funding group to have the same mix of volatility, volume, and age as the early one. This lowers its crash rate from 4.63 to 2.79\% and explains about half of the growth in the gap. New coins do not have a higher odds ratio than old coins in the same period ($t=-1.3$). They have a higher base rate, and there are more of them.
+
+\fig{0.88}{fig11_new_old}{New Coins and the Rise in Crash Rates}{Percent of coin-weeks with a crash. Lines show 95\% confidence intervals clustered by week.}
+
+Third, ``high'' funding meant something different in the early years. From 2021 to 2023, between 28 and 47\% of the high-funding group in each year sat at the default rate, where longs pay no special premium. None of those observations was followed by a crash. When we require funding above the default rate, the odds ratio is 2.12 before 2024 ($t=2.1$) and 2.27 after ($t=5.8$). The two are almost the same.
+
+The early period is also short of crashes. It has 90 crashes, of which 14 are in the high-funding group. If the true crash rate of high-funding coins had been twice that of the middle group, a simple test would have detected it only 56\% of the time. The early evidence is weak, and we do not claim more. Figure~\ref{fig:fig10_by_year} shows the results by year. The odds ratio is above one in every year from 2021 and significant in each year from 2023. It falls to 1.70 in 2026, when crashes became common in all groups.
+
+\begin{table}[!htbp]\centering\caption{Tests of Differences between Periods and Coins}\label{tab:inter}\footnotesize\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{lcccccc}\toprule &\multicolumn{2}{c}{Crash, low funding}&\multicolumn{2}{c}{Crash, high funding}&\multicolumn{2}{c}{Jump, high funding}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}&Points&Odds&Points&Odds&Points&Odds\\\midrule
+\tin{inter}\bottomrule\end{tabular}
+\tabnote{Each entry is the interaction between the funding dummy and a dummy for the later period or for new coins. Points are percentage points from the linear model. Odds are ratios of odds ratios from the logit model, where 1 means no difference. The $t$-statistics in parentheses are clustered by week and coin.}
+\end{table}
+
+\fig{0.98}{fig10_by_year}{Results by Year}{Panel A shows crash rates by funding group. Panel B shows the odds ratio for high funding with controls and 95\% confidence intervals. The sample has only 8 crashes in 2020, so that year is left out.}
+
+One change is strong in every measure. High-funding coins did not jump more often before 2024 (odds ratio 0.81, $t=-1.6$) and did after (1.70, $t=6.0$). The difference is significant ($t=4.8$). It is not significant within the 228 coins present in both periods ($t=1.3$), so it too seems tied to new coins.
+
+\subsection{Comparison with Previous Studies}\label{sec:compare}
+
+\subsubsection{The Role of the Coin Sample}
+
+The studies of funding and crashes in Table~\ref{tab:lit} use between 2 and 10 large coins, and our earlier paper \citep{ZamaniGoyal2026} used 12. We therefore repeat our main test on samples of different sizes. Table~\ref{tab:universe} and Figure~\ref{fig:fig13_universe} give the results. With 12 large coins, there are only 16 crashes, and high funding has no effect ($-$0.17, $t=-0.6$). With the 10 or 20 most traded coins each week, the high-funding coefficient is positive and far from significant. It becomes significant with 50 coins (0.99, $t=2.7$) and strong with 100 (1.71, $t=5.7$).
+
+Low funding behaves differently. Its coefficient is largest among the 10 to 50 most traded coins, at 1.5 to 1.9 points, and significant for the top 20 ($t=2.0$) and top 50 ($t=3.8$). Among heavily traded coins, the warning sign is negative funding. Among smaller coins, high funding matters more.
+
+\begin{table}[!htbp]\centering\caption{The Same Test on Samples of Different Size}\label{tab:universe}\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrccccccc}\toprule &&&\multicolumn{3}{c}{Crash rate (\%)}&\multicolumn{2}{c}{Low funding}&\multicolumn{2}{c}{High funding}\\\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Coins included&Obs.&Crashes&Low&Middle&High&Points&$t$&Points&$t$\\\midrule
+\tin{universe}\bottomrule\end{tabular}
+\tabnote{Each row estimates equation~(\ref{eq:main}) with controls and week effects. ``Top'' samples take the coins with the highest 30-day dollar volume each week. The funding groups are the top and bottom tenth within each sample. \textsuperscript{a}\,Bitcoin, Ether, BNB, XRP, Cardano, Dogecoin, Solana, Litecoin, Chainlink, Avalanche, Terra, and FTT; the groups are thirds because the sample is small.}
+\end{table}
+
+\fig{0.85}{fig13_universe}{The Funding Effect by Sample Size}{Points show the coefficients in Table~\ref{tab:universe} with 95\% confidence intervals.}
+
+\subsubsection{Bitcoin and Ether}
+
+\citet{Schmeling2023} report that a high carry on Bitcoin is followed by more negative skewness over the next month, with a coefficient of $-$0.21 (standard error 0.06) on one exchange and $-$0.09 (0.08) on another. We run a similar test with funding in place of their carry measure. We regress the skewness of the next 30 daily returns, the worst day in the next 30, and the 30-day return on standardized funding.
+
+Table~\ref{tab:btceth} shows that our estimates for skewness up to January 2022, when their sample ends, are $-$0.19 for Bitcoin ($t=-1.2$) and $-$0.21 for Ether ($t=-2.2$). The sign agrees with theirs, although our Bitcoin estimate is less precise. The worst day is also worse after high funding for both coins. After January 2022 the result weakens for Bitcoin and disappears for Ether. Average funding on Bitcoin fell from 23.3 to 6.6\% a year over the same time. Funding does not predict the return itself in any period.
+
+\begin{table}[!htbp]\centering\caption{Bitcoin and Ether: A Test Similar to \citet{Schmeling2023}}\label{tab:btceth}\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrcccccc}\toprule &&Mean&&\multicolumn{2}{c}{Skewness}&\multicolumn{2}{c}{Worst day (\%)}&\multicolumn{2}{c}{Return (\%)}\\\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Coin&Period&funding&Days&Coef.&$t$&Coef.&$t$&Coef.&$t$\\\midrule
+\tin{btceth}\bottomrule\end{tabular}
+\tabnote{Each entry comes from a daily regression of an outcome over the next 30 days on funding averaged over the past seven days and standardized within the period. Mean funding is in percent a year. The $t$-statistics use \citet{NeweyWest1987} standard errors with 45 lags because the outcomes overlap.}
+\end{table}
+
+\subsubsection{Summary of the Comparison}
+
+Table~\ref{tab:compare} sets our estimates beside published ones. The studies differ in data, period, and units, so the comparison is about direction and strength and not about exact size.
+
+\begin{table}[!htbp]\centering\caption{Our Results beside Previous Results}\label{tab:compare}\footnotesize\setstretch{1.0}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{1.9cm}}\toprule
+Study&Their result&Our closest result&Agreement\\\midrule
+\citet{Schmeling2023}&Bitcoin skewness after high carry: $-$0.21 ($t\approx-3.5$) and $-$0.09 ($t\approx-1.1$)&Bitcoin $-$0.19 ($t=-1.2$), Ether $-$0.21 ($t=-2.2$) to January 2022; near zero for Ether later&Same sign, weaker\\\addlinespace
+\citet{Tran2026}&In 10 large coins, crashes are predictable; odds ratio of 1.48 on Bitcoin open interest&In the top 10 coins, high funding 0.65 points ($t=0.9$), low funding 1.92 points ($t=1.8$); not significant at 5\%&Different predictors\\\addlinespace
+\citet{Fan2024}&Cross-sectional carry earns 43.4\% a year, Sharpe ratio 0.74&Top and bottom 10\%: 20.3\% a year ($t=1.6$), Sharpe ratio 0.64&Similar ratio, lower return\\\addlinespace
+\citet{Borri2025}&Bitcoin carry Sharpe ratio 6.45, 4.06 from 2024, negative in 2025&Broad carry Sharpe ratio 2.03 in 2020--2023 and $-$0.63 in 2024--2026&Same decline\\\addlinespace
+\citet{Greenwood2019}&Industry run-ups raise crash risk but not average losses&High funding raises crash risk ($t=6.8$) but not average losses ($t=1.2$)&Same pattern\\\addlinespace
+\citet{CallenFang2015}&Short interest predicts stock crashes&Low funding predicts coin crashes ($t=2.3$; with coin effects, $t=2.2$)&Same direction\\\bottomrule\end{tabular}
+\tabnote{Our results are from Tables~\ref{tab:crash}, \ref{tab:jump}, \ref{tab:universe}, \ref{tab:btceth}, and \ref{tab:carry}. Approximate $t$-statistics for \citet{Schmeling2023} are computed from their coefficients and standard errors. The Bitcoin carry trade in \citet{Borri2025} holds spot against futures, while ours holds futures on different coins, so the levels of the two Sharpe ratios cannot be compared directly.}
+\end{table}
+
+\subsection{Does Funding Carry Pay for Crash Risk? (H5)}\label{sec:carry}
+
+If high-funding coins are fragile, a trader who shorts them and collects funding may look well placed. We test this with the three portfolios of Section~\ref{sec:port}.
+
+Table~\ref{tab:carry} gives the results. Funding income is positive and significant in every version and period, with $t$-statistics between 9.7 and 17.9. Net returns are not. Over the full sample they are 9.0\% a year for the 12 coins ($t=0.7$), 6.2\% for thirds of all coins ($t=0.9$), and 20.3\% for the extreme tenths ($t=1.6$).
+
+The extreme portfolio did very well in 2020--2023, with a net return of 54.5\% a year ($t=3.9$). It then lost 23.1\% a year in 2024--2026 ($t=-1.1$), even though funding income more than doubled. Figure~\ref{fig:fig14_carry} shows why: price changes took back more than the funding paid. This fits the crash results. After 2024 the high-funding side is full of new coins that jump often, which hurts a short position, and the low-funding side holds coins that crash, which hurts a long one.
+
+The trade has little exposure to Bitcoin. The largest beta in absolute value is $-$0.05. The risk is in single coins. The largest weekly loss of the 12-coin portfolio is 12.2\%, in August 2021. In the week of the Terra collapse it lost 7.9\%. With costs of 20 basis points, full-sample net returns fall to 1.8, $-$0.5, and 11.4\% a year.
+
+\begin{table}[!htbp]\centering\caption{Returns to Funding Carry}\label{tab:carry}\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccc}\toprule &Funding&Price&Cost&Net return&Vol.&Sharpe&Max.&Bitcoin\\&income&changes&&&&ratio&drawdown&beta\\\midrule
+\tin{carry}\bottomrule\end{tabular}
+\tabnote{Returns, volatility, and drawdowns are in percent; returns are annual averages. The portfolio shorts high-funding and buys low-funding coins each Sunday and holds them for seven days. Costs are 5 basis points of the amount traded. The $t$-statistics in parentheses use \citet{NeweyWest1987} standard errors with seven lags. The 12-coin series starts in January 2020 and the others in August 2020.}
+\end{table}
+
+\fig{0.98}{fig14_carry}{Carry Portfolios}{Panel A shows the value of one dollar, net of costs, on a logarithmic scale. Panel B splits the return of the top and bottom 10\% portfolio into funding received and price changes, as simple sums.}
+
+\subsection{Robustness}\label{sec:robust}
+
+Figure~\ref{fig:fig12_robustness} and Table~\ref{tab:robust} report 39 specifications, including the baseline. We vary the size and definition of a crash, the horizon, the volume and age filters, the size of the funding groups, and the window over which funding is measured. For high funding, 38 of 39 $t$-statistics exceed 1.96 in the full sample and 35 in 2024--2026. In 2020--2023 only 5 do. The full-sample exception defines high funding as more than 100\% a year ($t=0.9$), a rule that selects very different coins in different years. For low funding, 25 of 39 are significant in the full sample, 11 in the early period, and 20 in the later one. The high-funding result is robust to definitions but not to the period. The low-funding result is weaker and depends more on the definition.
+
+\fig{0.9}{fig12_robustness}{Robustness across 39 Specifications}{Each row is one specification of equation~(\ref{eq:main}). Markers show the $t$-statistic on high funding (Panel A) or low funding (Panel B). The dashed line marks 1.96. Table~\ref{tab:robust} reports the coefficients.}
+
+\section{Discussion}\label{sec:disc}
+
+This section steps back from the individual tests. We first summarize the evidence on each hypothesis, then interpret the results in light of the literature reviewed in the introduction, draw out their implications, and close with the limitations of our analysis. Table~\ref{tab:verdict} summarizes the evidence.
+
+\begin{table}[!htbp]\centering\caption{Summary of Hypotheses and Evidence}\label{tab:verdict}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.9cm}}\toprule
+Hypothesis&Verdict&Evidence\\\midrule
+H1: high funding marks more crashes&Supported&3.14 against 0.61\% of weeks; 1.48 points with controls ($t=6.8$); weak before 2024 ($t=1.8$)\\
+H2: low funding marks more crashes&Supported, but weaker&2.24 against 0.61\%; 0.50 points with controls ($t=2.3$); 25 of 39 specifications significant\\
+H3: funding times the crash of a given coin&Not supported for high funding&With coin effects, high funding 0.28 ($t=1.1$), low funding 0.51 ($t=2.2$)\\
+H4: relative risk rose after 2024&Not supported&Odds ratio 1.73 before and 2.43 after; difference not significant ($t=1.0$)\\
+H5: funding carry earns a premium&Not supported&Funding income significant, but full-sample net returns have $t$ between 0.7 and 1.6\\\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Interpretation.}
+The evidence fits a simple account. Some coins are fragile: they are new, volatile, and often driven by leveraged demand. These coins attract long traders after a price rise, and funding goes up. They then crash, or jump again, more often than other coins. Funding is a visible sign of this fragility. The coin fixed effects show that most of the high-funding result comes from differences between coins. This agrees with \citet{Schmeling2023}, who link high carry to leveraged demand from small investors, and with \citet{Greenwood2019}, who find that run-ups raise crash risk without lowering average returns.
+
+Negative funding is different. It means that short sellers pay to stay short. Low-funding coins crash more often even compared with their own history, they have lower returns, and they do not jump more often once we control for volatility. This is what we would expect if some short sellers are informed, as the evidence of \citet{CallenFang2015} suggests for stocks. We cannot test that directly, because the data do not show who trades.
+
+Several other explanations may contribute. Unlocks of new tokens may push down the prices of young coins. Price manipulation may produce the run-up and collapse in Figure~\ref{fig:fig08_event_study}, as in \citet{Li2025}. Forced liquidations may deepen falls once they begin, as in \citet{BrunnermeierPedersen2009}. Our data cannot separate these channels. We also cannot say that funding causes crashes. A rule that lowers funding would not necessarily lower crash risk.
+
+\paragraph{Implications.}
+For traders and risk managers, a funding rate in either tail is a reason to hold a smaller position, and coin age and recent run-ups matter too. The signal has many false alarms: about 1 in 32 high-funding coin-weeks ends in a crash within seven days, and about 1 in 10 within 28 days. For exchanges, the results suggest that margin on recently listed coins with extreme funding deserves more attention than margin on large coins. For researchers, the main lesson is about samples. A test on large coins can miss a pattern that is strong elsewhere, and a test that pools years can mistake a change in the set of coins for a change in behavior.
+
+\paragraph{Limitations.}
+The study has clear limits. It covers one exchange. Most crashes are recent: 543 of 633 occurred in 2024--2026, and the early evidence for high funding is weak. The effect of high funding is not significant with coin fixed effects or among the largest coins. Some tests were added after we saw the first results, as Section~\ref{sec:planned} explains. We measure crashes from daily closing prices and miss moves that reverse within the day. Returns for delisted coins use the last traded price, which a trader may not have received. Reported volume may overstate true trading in small coins. The portfolio returns ignore price impact, margin calls, and limits on position size, all of which would hurt most in the small coins where funding is extreme.
+
+\section{Conclusion}\label{sec:concl}
+
+We ask whether cryptocurrencies crash when their funding rates are extreme, using 668 coins that traded as perpetual futures on Binance over six years. Coins in the top tenth of funding fall at least 25 points below the median coin in 3.1\% of weeks and those in the bottom tenth in 2.2\%, against 0.6\% for the rest. Volatility, past returns, and volume explain part of the gap but not all of it. High funding, however, identifies fragile coins better than it times their crashes. The link became more visible after 2024 because the market filled with new and riskier coins, and not because the signal itself clearly became stronger. Funding income does not reliably pay for the risk: price changes offset it, and no carry portfolio has a significant net return over the full sample.
+
+Our results point to three directions for future work. First, data from other exchanges would show whether the pattern is general. Second, data on positions, liquidations, and token unlocks would help explain why coins with extreme funding crash. Third, because most crashes in our sample are recent, the same tests should be repeated as new data arrive, with all definitions fixed in advance.
+
+\clearpage
+\input{refs}
+
+\clearpage
+\appendix
+\setcounter{table}{0}\setcounter{figure}{0}\renewcommand{\thetable}{A\arabic{table}}\renewcommand{\thefigure}{A\arabic{figure}}
+
+\section{Additional Tables}\label{app:tab}
+
+\begin{table}[H]\centering\caption{Results by Year}\label{tab:year}\footnotesize\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lrrccccccc}\toprule &&&\multicolumn{3}{c}{Crash rate (\%)}&\multicolumn{2}{c}{Extra probability}&\multicolumn{2}{c}{Odds ratio}\\\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Year&Obs.&Crashes&Low&Mid.&High&Low&High&Low&High\\\midrule
+\tin{year}\bottomrule\end{tabular}
+\tabnote{See the notes to Table~\ref{tab:sub}.}
+\end{table}
+
+\begin{table}[H]\centering\caption{Funding and Upward Jumps in Subsamples}\label{tab:subjump}\scriptsize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrccccccc}\toprule &&&\multicolumn{3}{c}{Jump rate (\%)}&\multicolumn{2}{c}{Extra probability}&\multicolumn{2}{c}{Odds ratio}\\\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+&Obs.&Jumps&Low&Mid.&High&Low&High&Low&High\\\midrule
+\tin{subjump}\bottomrule\end{tabular}
+\tabnote{The table repeats Table~\ref{tab:sub} for jumps, defined as a return at least 25 points above the median coin.}
+\end{table}
+
+\begin{table}[H]\centering\caption{The Largest Crashes}\label{tab:cases}\footnotesize
+\begin{tabular}{lllrrrr}\toprule Funding&&Ranking&Volume&Funding&Return&Minus median\\group&Coin&Sunday&(\$m a day)&(\% a year)&(\%)&coin (points)\\\midrule
+\tin{cases}\bottomrule\end{tabular}
+\tabnote{The three largest crashes relative to the median coin in each funding group, before and after the start of 2024, among coins with average daily volume of at least \$20 million. In February 2021 funding was very high for most coins, so a coin with funding of 49\% a year was in the lowest tenth.}
+\end{table}
+
+\begin{table}[p]\centering\caption{All 39 Specifications}\label{tab:robust}\scriptsize\setlength{\tabcolsep}{4pt}\setstretch{0.95}
+\begin{tabular}{lcccccc}\toprule &\multicolumn{3}{c}{High funding}&\multicolumn{3}{c}{Low funding}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Specification&Full&2020--2023&2024--2026&Full&2020--2023&2024--2026\\\midrule
+\tin{robust}\bottomrule\end{tabular}
+\tabnote{Each entry is the extra crash probability in percentage points from equation~(\ref{eq:main}), with the $t$-statistic clustered by week and coin in parentheses. Scaled thresholds change with the square root of the horizon. ``Own standard deviations'' measures the fall in units of the coin's own volatility.}
+\end{table}
+
+\clearpage
+{\scriptsize\setstretch{1.0}\setlength{\tabcolsep}{5pt}\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{lllllll}
+\caption{The 668 Coins in the Sample}\label{tab:coins}\\\toprule\endfirsthead
+\multicolumn{7}{c}{\small\textsc{Table \thetable}---\textsc{The 668 Coins in the Sample} (continued)}\\\addlinespace\toprule\endhead
+\midrule\multicolumn{7}{r}{\textit{Continued on the next page}}\\\endfoot
+\bottomrule\endlastfoot
+\tin{coins}
+\end{longtable}}
+\vspace{-1.2em}\setlength{\parindent}{0pt}\tabnote{Coins are shown by their Binance futures ticker without the USDT ending, grouped by the year in which their contract first appears in our data, which begin in January 2020. An asterisk marks the 155 contracts that stopped trading before the end of August 2026. A number at the start of some tickers, such as 1000SHIB, means that one contract covers that many coins. Each contract counts as one coin, so a coin that was renamed or relaunched, such as LUNA and LUNA2, can appear more than once.}
+
+\clearpage
+\section{Data Availability and Replication}\label{app:rep}
+
+All data are public. Daily prices, volumes, and funding payments come from the Binance public data archive \citep{Binance2026}. The replication package contains the downloaded data, the list of the 186 excluded contracts, the weekly panel, and the code. The scripts run in order: \texttt{00\_download.py} downloads the data, \texttt{01\_analysis.py} builds the panel and runs the main tests, \texttt{02\_robustness.py} runs the 39 specifications, \texttt{03\_carry.py} builds the carry portfolios, \texttt{04\_figures.py} draws the figures, and \texttt{05\_tables.py} writes the tables. The numbers in the tables are written by the code and are not typed by hand. The package is available from the authors.
+
+\end{document}
