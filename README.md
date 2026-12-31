@@ -503,7 +503,7 @@ web/           interactive HTML page
 docs/          study guide (HTML and PDF, English and Persian)
 submission/    the replication package zip submitted on Gradescope
 paper/         journal-style paper (PDF, LaTeX source and figures)
-paper/funding-crash-paper/  new crypto-only paper on extreme funding and crash risk (PDF, LaTeX, code, data)
+paper/funding-crash-paper/  new crypto-only paper, "Fragile Coins" (PDF, LaTeX, code, data)
 ```
 
 ## 15. How to reproduce

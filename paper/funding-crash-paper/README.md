@@ -1,4 +1,4 @@
-# Extreme Funding Rates and Crash Risk in Cryptocurrency Markets
+# Fragile Coins: Extreme Funding Rates and Crash Risk in Cryptocurrency Markets
 
 Reza Zamani and Paraj Goyal, 2026.
 
